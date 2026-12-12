@@ -1,0 +1,27 @@
+figure,topic
+results/figures/bottle_benchmark.png,bottle benchmark
+results/figures/bottle_composition.png,bottle composition
+results/figures/bottle_defect_sizes.png,bottle defect sizes
+results/figures/bottle_economics.png,bottle economics
+results/figures/bottle_patchcore_tradeoffs.png,bottle patchcore tradeoffs
+results/figures/bottle_sensitivity.png,bottle sensitivity
+results/figures/bottle_spc.png,bottle spc
+results/figures/default_economic_comparison.png,default economic comparison
+results/figures/deployment_latency.png,deployment latency
+results/figures/deployment_memory.png,deployment memory
+results/figures/deployment_storage.png,deployment storage
+results/figures/economic_confusion_matrices.png,economic confusion matrices
+results/figures/exact_error_intervals.png,exact error intervals
+results/figures/leather_benchmark.png,leather benchmark
+results/figures/leather_composition.png,leather composition
+results/figures/leather_defect_sizes.png,leather defect sizes
+results/figures/leather_economics.png,leather economics
+results/figures/leather_sensitivity.png,leather sensitivity
+results/figures/leather_spc.png,leather spc
+results/figures/metal_nut_benchmark.png,metal nut benchmark
+results/figures/metal_nut_composition.png,metal nut composition
+results/figures/metal_nut_defect_sizes.png,metal nut defect sizes
+results/figures/metal_nut_economics.png,metal nut economics
+results/figures/metal_nut_sensitivity.png,metal nut sensitivity
+results/figures/metal_nut_spc.png,metal nut spc
+results/figures/spc_calibration_comparison.png,spc calibration comparison

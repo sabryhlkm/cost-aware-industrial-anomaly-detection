@@ -1,0 +1,7 @@
+category,model,backbone,neural_parameters,trainable_parameters,template_array_bytes,backbone_parameter_bytes,backbone_buffer_bytes,embedding_dimensions,bank_shape,bank_dtype,bank_bytes,other_state_bytes,persistent_bytes,checkpoint_bytes,category_artifact_bytes,total_artifact_bytes,parameter_dtypes,buffer_dtype_counts
+bottle,baseline,,0,0,1204224,0,0,,,,0,24,1204248,0,712556,712556,float32,{}
+bottle,patchcore,wide_resnet50_2,24862528,0,0,99450112,158552,1536.0,"[1638, 1536]",torch.float32,10063872,4380,109676916,275835296,10065477,285900773,torch.float32,"{'torch.float32': 86, 'torch.int64': 43}"
+leather,baseline,,0,0,1204224,0,0,,,,0,24,1204248,0,999266,999266,float32,{}
+leather,patchcore,wide_resnet50_2,24862528,0,0,99450112,158552,1536.0,"[1920, 1536]",torch.float32,11796480,4380,111409524,275835296,11798085,287633381,torch.float32,"{'torch.float32': 86, 'torch.int64': 43}"
+metal_nut,baseline,,0,0,1204224,0,0,,,,0,24,1204248,0,989531,989531,float32,{}
+metal_nut,patchcore,wide_resnet50_2,24862528,0,0,99450112,158552,1536.0,"[1724, 1536]",torch.float32,10592256,4380,110205300,275835296,10593861,286429157,torch.float32,"{'torch.float32': 86, 'torch.int64': 43}"

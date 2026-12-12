@@ -1,0 +1,13 @@
+category,model,split,samples,max_absolute_score_difference
+bottle,baseline,validation,33,0.0
+bottle,baseline,test,50,0.0
+bottle,patchcore,validation,33,0.0
+bottle,patchcore,test,50,0.0
+metal_nut,baseline,validation,46,0.0
+metal_nut,baseline,test,69,0.0
+metal_nut,patchcore,validation,46,0.0
+metal_nut,patchcore,test,69,0.0
+leather,baseline,validation,51,0.0
+leather,baseline,test,73,0.0
+leather,patchcore,validation,51,0.0
+leather,patchcore,test,73,0.0

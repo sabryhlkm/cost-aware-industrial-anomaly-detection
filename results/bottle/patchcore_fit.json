@@ -1,0 +1,10 @@
+{
+  "patches_before": 163856,
+  "patches_after": 1638,
+  "embedding_dimensions": 1536,
+  "actual_ratio": 0.009996582365003418,
+  "bank_bytes": 10063872,
+  "peak_vram_bytes": 3121928192,
+  "seconds": 1.5798470256850123,
+  "train_images": 209
+}

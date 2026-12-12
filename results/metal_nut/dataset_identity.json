@@ -1,0 +1,16 @@
+{
+  "identity": "65b9409fb2b231b7305f11a0c318e1de14b4c4a8bc5d28a907160fdb8ba763b2",
+  "configuration": {
+    "seed": 42,
+    "validation_fraction": 0.4,
+    "image_size": 224,
+    "backbone": "wide_resnet50_2",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "coreset_ratio": 0.01,
+    "neighbors": 9,
+    "fit_batch_size": 8
+  }
+}

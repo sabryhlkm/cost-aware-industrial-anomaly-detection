@@ -1,0 +1,13 @@
+category,model,split,count,auroc,ap
+bottle,baseline,validation,33,0.985,0.9957142857142858
+bottle,baseline,test,50,0.9671052631578947,0.9898877329460884
+bottle,patchcore,validation,33,1.0,1.0
+bottle,patchcore,test,50,1.0,1.0
+metal_nut,baseline,validation,46,0.47747747747747754,0.8465827609685523
+metal_nut,baseline,test,69,0.6016483516483516,0.8967669044479442
+metal_nut,patchcore,validation,46,0.996996996996997,0.9992887624466569
+metal_nut,patchcore,test,69,1.0,1.0000000000000002
+leather,baseline,validation,51,0.7024291497975709,0.9012519037560931
+leather,baseline,test,73,0.635477582846004,0.8748550192210701
+leather,patchcore,validation,51,1.0,0.9999999999999999
+leather,patchcore,test,73,1.0,1.0

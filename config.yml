@@ -1,0 +1,15 @@
+seed: 42
+validation_fraction: 0.4
+image_size: 224
+backbone: wide_resnet50_2
+layers: [layer2, layer3]
+coreset_ratio: 0.01
+neighbors: 9
+fit_batch_size: 8
+cost:
+  tn: 0
+  fp: 10
+  tp: 5
+  fn: 200
+  p: 0.02
+  volume: 10000

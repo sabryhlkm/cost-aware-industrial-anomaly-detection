@@ -1,0 +1,5 @@
+# Resource provenance
+
+The laboratory server ran Ubuntu 24.04 with an RTX 5070 Ti, approximately 16 GB VRAM, 60 GiB system RAM and 248 GiB filesystem space available at inspection. NVIDIA driver 580.173.02 reported CUDA driver support up to 13.0. PyTorch used its CUDA 12.8 build. The project used an isolated Python 3.12 virtual environment. The existing lab copy of original MVTec AD was reused through a read-only workflow and was checked against expected counts, readable images, pixel identity and image-to-mask geometry. The data license file identified CC BY-NC-SA 4.0. Neither the source dataset nor credentials are included.
+
+The frozen timm WideResNet50-2 weights were downloaded from the timm repository at Hugging Face. The cached revision was 30f73aceaaa1911830a9795b83ab1908dba18719. The archive includes separately fitted memory banks and needs access to the pretrained weights on first use. Timing and fit peak CUDA allocation are reported. Host RAM high-water mark was not recorded per model.

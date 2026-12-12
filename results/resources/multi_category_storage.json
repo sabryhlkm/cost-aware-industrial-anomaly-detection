@@ -1,0 +1,9 @@
+{
+  "categories": 3,
+  "shared_disk_checkpoint_bytes": 275835296,
+  "all_patchcore_category_artifacts_bytes": 32457423,
+  "all_patchcore_deployment_disk_bytes": 308292719,
+  "retained_model_instances_persistent_bytes": 331291740,
+  "all_classical_disk_bytes": 2701353,
+  "all_classical_persistent_bytes": 3612744
+}

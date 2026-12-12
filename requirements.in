@@ -1,0 +1,9 @@
+anomalib==2.2.0
+timm==1.0.22
+opencv-python==5.1.0.95
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.1
+streamlit==1.47.1
+PyYAML==6.0.2
+pytest==8.3.5

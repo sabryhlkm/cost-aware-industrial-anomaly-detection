@@ -1,0 +1,19 @@
+{
+  "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+  "logical_cpus_available": 32,
+  "linux_distribution": "Ubuntu 24.04.4 LTS",
+  "installed_ram_bytes": 64929898496,
+  "gpu_inventory": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 580.173.02",
+  "python": "3.12.3",
+  "framework_versions": {
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "opencv-python": "5.1.0.95",
+    "timm": "1.0.22",
+    "anomalib": "2.2.0",
+    "numpy": "2.5.4"
+  },
+  "gpu_telemetry": "PyTorch allocator only; process-level NVML not collected",
+  "precision": "FP32 weights / bank / inputs, int64 counters where used",
+  "timing": "Sequential batch-1 perf_counter wall time. Includes decode, resize, normalization, forward, and returned CPU map for end-to-end. CUDA synchronized before and after the model call."
+}
