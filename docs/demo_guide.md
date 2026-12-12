@@ -1,6 +1,6 @@
 # Industrial Quality Inspector demo
 
-Start the server with `bash scripts/run.sh -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false`. For SSH use a local port forward to port 8501. Point **MVTec AD directory** at the original dataset root. The fitted artifacts are included. Startup downloads the pretrained feature backbone if it is absent from the cache.
+From the repository root, run `python3 group16_program.py` on Linux or `py group16_program.py` on Windows. Place MVTec AD categories in `Dataset/` and select one in the sidebar. For SSH access, forward port 8501 to localhost. The fitted artifacts are included, and the first inspection downloads the pretrained backbone if it is absent from the cache.
 
 | Time | Demonstration |
 |---|---|

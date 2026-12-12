@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 
 def app_for(root):
     os.environ["GROUP16_DATASET"] = str(root)
-    app = AppTest.from_file("app.py", default_timeout=360).run()
+    app = AppTest.from_file("inspection/ui/app.py", default_timeout=360).run()
     assert not app.exception, app.exception
     return app
 

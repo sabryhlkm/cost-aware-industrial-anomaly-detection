@@ -1,6 +1,6 @@
 import torch
 
-from scripts.resource_benchmark import tensor_storage
+from research.resource_benchmark import tensor_storage
 
 
 def test_tensor_storage_counts_shared_view_once():

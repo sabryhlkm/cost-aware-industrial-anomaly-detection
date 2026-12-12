@@ -9,9 +9,9 @@ export PIP_NO_CACHE_DIR=1
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
 python3 -m venv .runtime/clean-venv
 python=.runtime/clean-venv/bin/python
-"$python" -m pip install --extra-index-url https://download.pytorch.org/whl/cu128 -r requirements-research.txt
+"$python" -m pip install --extra-index-url https://download.pytorch.org/whl/cu128 -r research/requirements-research.txt
 "$python" -m pip check
-"$python" run_experiment.py --output .runtime/reproduction
+"$python" -m research.run_experiment --output .runtime/reproduction
 "$python" - <<'PY'
 import numpy as np
 import pandas as pd

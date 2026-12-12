@@ -16,9 +16,11 @@ from inspection.economics import choose, evaluate, sweep
 from inspection.models import PatchCore, Template
 from inspection.preparation import compatible_folder, complete, file_inventory, prepare_category, validate_category
 
-ROOT = Path(__file__).resolve().parent
+from inspection.ui import CONFIG_PATH
+
+ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT/"results"
-CONFIG = yaml.safe_load((ROOT/"config.yml").read_text())
+CONFIG = yaml.safe_load(CONFIG_PATH.read_text())
 
 
 @st.cache_resource

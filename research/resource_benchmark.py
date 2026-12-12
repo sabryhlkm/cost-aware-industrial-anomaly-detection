@@ -90,7 +90,7 @@ def run(category, name, device, output):
         torch_threads = torch.get_num_threads()
         torch_interop_threads = torch.get_num_interop_threads()
     cv2.setNumThreads(THREADS)
-    config = yaml.safe_load(Path("config.yml").read_text())
+    config = yaml.safe_load(Path("inspection/ui/config.yml").read_text())
     size = config["image_size"]
     results = Path("results")/category
     prediction = pd.read_csv(results/f"{name}_test.csv")

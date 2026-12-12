@@ -10,11 +10,11 @@ import yaml
 from sklearn.metrics import roc_auc_score
 
 from inspection.data import decode, read_mask, resize_rgb
-from analyze import localization
+from inspection.evaluation import localization
 from inspection.economics import choose, evaluate, sweep
 from inspection.models import PatchCore, Template
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT/"results/bottle"
 
 
@@ -31,7 +31,7 @@ def score(model, images):
 
 
 def stress():
-    config = yaml.safe_load((ROOT/"config.yml").read_text())
+    config = yaml.safe_load((ROOT/"inspection/ui/config.yml").read_text())
     cost = config["cost"]
     manifest = pd.read_csv(RESULT/"manifest.csv")
     root = ROOT/"data/mvtec"

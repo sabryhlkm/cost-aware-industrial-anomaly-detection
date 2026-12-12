@@ -2,7 +2,7 @@
 
 | Chapter | Writable argument | Source to verify |
 |---|---|---|
-| 1. Problem formulation | An inspection threshold trades false rejects against escaped defects. Separate dataset error counts from production projections. | `docs/methods.md`, `config.yml`, `results/thresholds.csv` |
+| 1. Problem formulation | An inspection threshold trades false rejects against escaped defects. Separate dataset error counts from production projections. | `docs/methods.md`, `inspection/ui/config.yml`, `results/thresholds.csv` |
 | 2. Data and EDA | Three visual inspection settings share a normal-only training protocol. Compare controlled Bottle poses, Metal Nut rotation and Leather texture using representative images. | `dataset_statistics.csv`, `defect_sizes.csv`, `results/data/split_configuration.json`, composition and example panels |
 | 3. Methods | Classical pixel-wise residuals and frozen CNN patch distances expose different sensitivities to appearance. Leather had a handcrafted texture candidate. | `inspection/models.py`, `results/*/baseline_selection.csv`, `results/fit.csv` |
 | 4. Benchmark | Show image and pixel discrimination alongside threshold-dependent errors and projected costs. Compare the conventional and economic policies and describe uncertainty. | `test_economic_benchmark.csv`, `production_policy_comparison.csv`, `results/intervals.csv`, `results/experiments/` |

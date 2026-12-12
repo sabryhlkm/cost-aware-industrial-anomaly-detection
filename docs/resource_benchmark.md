@@ -1,10 +1,10 @@
 # Deployment resource benchmark
 
-Run from the Linux repository after setting up the same fit artifacts and pretrained cache. `bash scripts/benchmark_resources.sh` starts a fresh process for each category and configuration and waits for a lightly utilized, sufficiently free GPU before CUDA runs. To run an individual case:
+Run from the Linux repository after setting up the same fit artifacts and pretrained cache. `bash research/benchmark_resources.sh` starts a fresh process for each category and configuration and waits for a lightly utilized, sufficiently free GPU before CUDA runs. To run an individual case:
 
 ```bash
-HF_HUB_OFFLINE=1 bash scripts/run.sh -m scripts.resource_benchmark bottle patchcore cpu
-bash scripts/run.sh -m scripts.summarize_resources
+HF_HUB_OFFLINE=1 bash research/run.sh -m research.resource_benchmark bottle patchcore cpu
+bash research/run.sh -m research.summarize_resources
 ```
 
 The primary configuration is unchanged. Tests use the same ordered category holdouts at 224 × 224, batch size 1, five warm-up iterations, and two sequential repetitions per case. The reference decisions are computed from cached score tables. For performance, each image is actually decoded, resized, scored, and returned as a CPU map. End-to-end latency covers those operations and excludes initialization, file upload, dashboard rendering, and external equipment. Model-only time begins after decode and resize. CUDA synchronizes before and after the model call. Sequential throughput is 1,000 divided by mean end-to-end milliseconds. The default comparison of the CPU and GPU decision uses the same original validation thresholds. No fitting or threshold revision is performed.

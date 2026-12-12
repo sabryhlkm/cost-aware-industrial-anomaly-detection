@@ -24,7 +24,7 @@ __pycache__/
 /results/figures/*_examples.png
 /results/figures/*_failures.png
 /results/figures/*_template.png
-/report_materials/demo/
+/docs/report_materials/demo/
 .ssh/
 id_rsa*
 id_ed25519*

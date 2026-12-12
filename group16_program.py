@@ -36,7 +36,7 @@ def runtime_environment():
 
 
 def prepare_environment(mode, env):
-    specification = (ROOT/"requirements.txt").read_bytes()
+    specification = (ROOT/"requirements.txt").read_text(encoding="utf-8").encode("utf-8")
     index = (GPU_WHEELS if mode == "cuda" else CPU_WHEELS) if sys.platform != "darwin" else ""
     build = (sys.implementation.cache_tag, sys.platform, sys.executable, index, mode, TORCH)
     digest = hashlib.sha256(specification + repr(build).encode()).hexdigest()[:16]
@@ -120,7 +120,7 @@ def main():
         except OSError as error:
             raise SystemExit(f"Port {PORT} is in use. Close the other application or change PORT at the top of this file.") from error
     env.update(GROUP16_DATASET=str(dataset), GROUP16_DEVICE=device, GROUP16_DEVICE_WARNING=warning)
-    command = [str(python), "-m", "streamlit", "run", str(ROOT/"app.py"),
+    command = [str(python), "-m", "streamlit", "run", str(ROOT/"inspection/ui/app.py"),
                "--server.address", "127.0.0.1", "--server.port", str(PORT),
                "--server.headless", "true", "--browser.gatherUsageStats", "false"]
     url = f"http://localhost:{PORT}"

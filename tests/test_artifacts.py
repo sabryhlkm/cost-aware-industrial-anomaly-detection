@@ -10,7 +10,7 @@ from inspection.data import COUNTS, build_manifest, decode, discover_categories,
 from inspection.models import PatchCore, Template
 
 DATA = discover_categories(Path("data/mvtec")) | discover_categories(Path("Dataset"))
-CONFIG = yaml.safe_load(Path("config.yml").read_text())
+CONFIG = yaml.safe_load(Path("inspection/ui/config.yml").read_text())
 
 
 @pytest.mark.parametrize("category", COUNTS)

@@ -8,10 +8,11 @@ from filelock import FileLock
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from analyze import localization, simulated_spc
+from inspection.evaluation import localization
+from inspection.spc import simulated_spc
 from inspection.data import build_manifest
 from inspection.economics import choose, evaluate, sweep
-from run_experiment import experiment
+from inspection.experiment import experiment
 
 IDENTITY_COLUMNS = ["image", "pixel_sha256", "mask", "mask_sha256", "height", "width", "split"]
 CACHE_SCHEMA = 1

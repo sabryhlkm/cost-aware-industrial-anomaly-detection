@@ -6,7 +6,7 @@
 | Split protocol | Normal-only official training, deterministic 40/60 validation and holdout split by defect type, and paired scoring on identical holdout IDs. |
 | Automated tests | Eight passed. Tests cover cost endpoints, tied scores, mask and split validation, artifact reload, validation-only threshold selection and control limits. |
 | Live demo | Streamlit tests clicked the live inference button and checked both decisions. Headless Chrome exercised the live app and captured the three demo tabs. |
-| Fresh environment | Created a separate virtual environment from the lockfile and refit both models for all three categories. Every validation and test image score matched the original run. See `report_materials/clean_environment_comparison.csv`. |
+| Fresh environment | Created a separate virtual environment from the lockfile and refit both models for all three categories. Every validation and test image score matched the original run. See `docs/report_materials/clean_environment_comparison.csv`. |
 | Package | The build checks ZIP CRCs and the allowlisted entry set and saves SHA-256s for model artifacts and key tables. |
 | Git | Local commits only. No remote was configured. |
 

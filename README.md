@@ -2,11 +2,11 @@
 
 ## Quick start
 
-**Requirements** · 64-bit Python 3.12, internet access on first use, and available disk space for the selected dataset categories and local environment. Allow roughly 4 GB for CPU setup and pretrained weights, in addition to the dataset.
+**Requirements** · 64-bit Python 3.12, internet access on first use, and available disk space for the selected dataset categories and local environment. Allow 4 GB of free space for first-time CPU installation, plus the dataset. See [measured storage](docs/storage.md).
 
 ### 1. Get the project
 
-Clone the repository or download the code ZIP from the [v1.0.0 release](https://github.com/sabryhlkm/cost-aware-industrial-anomaly-detection/releases/tag/v1.0.0).
+Clone the repository or download the code ZIP from the [v1.0.1 release](https://github.com/sabryhlkm/cost-aware-industrial-anomaly-detection/releases/tag/v1.0.1).
 
 ```bash
 git clone https://github.com/sabryhlkm/cost-aware-industrial-anomaly-detection.git
@@ -56,7 +56,7 @@ CPU is the default. For compatible NVIDIA acceleration on Linux or Windows, set 
 
 ## Project overview and original results
 
-The app compares a classical appearance template with PatchCore. It has live anomaly maps, validation-selected decisions, projected quality economics and simulated statistical process control. The [original benchmark](report_materials/master_results.md) and [exact error intervals](report_materials/exact_error_intervals.md) preserve the submitted findings for Bottle, Metal Nut and Leather.
+The app compares a classical appearance template with PatchCore. It has live anomaly maps, validation-selected decisions, projected quality economics and simulated statistical process control. The [original benchmark](docs/report_materials/master_results.md) and [exact error intervals](docs/report_materials/exact_error_intervals.md) preserve the submitted findings for Bottle, Metal Nut and Leather.
 
 ## Additional categories
 
@@ -72,26 +72,26 @@ If setup fails, check your Python version, internet connection and disk space, t
 python3 -m venv .venv
 .venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+.venv/bin/python -m streamlit run inspection/ui/app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
 ```
 
 On Windows use `py -m venv .venv` and substitute `.venv\Scripts\python.exe` for each environment Python command. If another application owns port 8501, change `PORT` in the launcher.
 
 ## Full experimental reproduction
 
-The original experiment runner and fixed academic category list remain available. Run in an environment with the installed requirements and direct output to a separate folder. For the original Linux/CUDA setup, the recorded dependency versions are in `requirements-research.txt`.
+The original experiment runner and fixed academic category list remain available. Install the research and test extras with `.venv/bin/python -m pip install -r research/requirements-dev.txt`, then direct outputs to a separate folder. For the original Linux/CUDA setup, the recorded dependency versions are in `research/requirements-research.txt`.
 
 ```bash
-.venv/bin/python run_experiment.py --data-root Dataset --output .runtime/reproduction --device cpu
-.venv/bin/python analyze.py --output .runtime/reproduction
-.venv/bin/python evidence.py --results .runtime/reproduction --report .runtime/reproduction-report --data-root Dataset --include-image-evidence
+.venv/bin/python -m research.run_experiment --data-root Dataset --output .runtime/reproduction --device cpu
+.venv/bin/python -m research.analyze --output .runtime/reproduction
+.venv/bin/python -m research.evidence --results .runtime/reproduction --report .runtime/reproduction-report --data-root Dataset --include-image-evidence
 ```
 
 Pass the actual inner dataset directory to the research CLI if the archive has a wrapper folder. To reproduce close-to-original scores, use the original CUDA setup. CPU and CUDA can differ slightly on raw scores, as documented in the [resource evidence](docs/resource_benchmark.md).
 
 ## Architecture
 
-`group16_program.py` handles setup and launch. `app.py` handles the UI. `inspection/` contains dataset discovery, model inference, artifact management and decision economics. `run_experiment.py` and `analyze.py` reproduce the academic evaluation. `results/` retains numeric evidence and the three fitted model pairs.
+`group16_program.py` handles setup and launch. `inspection/ui/app.py` handles the UI. `inspection/` contains dataset discovery, model inference, artifact management and decision economics. `research.run_experiment` and `research.analyze` reproduce the academic evaluation. `results/` retains numeric evidence and the three fitted model pairs.
 
 ## Dataset licensing and scientific limitations
 

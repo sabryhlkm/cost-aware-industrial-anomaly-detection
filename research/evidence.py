@@ -12,7 +12,7 @@ import pandas as pd
 from inspection.data import decode, resize_rgb
 
 RESULTS = Path("results")
-REPORT = Path("report_materials")
+REPORT = Path("docs/report_materials")
 DATA_ROOT = Path("data/mvtec")
 
 

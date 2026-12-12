@@ -2,7 +2,6 @@
 import argparse
 from pathlib import Path
 
-import cv2
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -11,25 +10,10 @@ import pandas as pd
 import yaml
 from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score, roc_curve
 
+from inspection.evaluation import localization
+from inspection.spc import simulated_spc
+from inspection.ui import CONFIG_PATH
 from inspection.economics import choose, evaluate, expected_cost, sweep
-
-
-def localization(path):
-    with np.load(path) as source:
-        maps, masks = source["maps"], source["masks"]
-    weights = np.ones(masks.shape, dtype=np.float32)
-    for index, mask in enumerate(masks):
-        count, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype("uint8"))
-        areas = np.r_[1, stats[1:count, cv2.CC_STAT_AREA]]
-        weights[index] = 1 / areas[labels]
-    y, s = masks.ravel(), maps.ravel()
-    fpr, pro, _ = roc_curve(y, s, sample_weight=weights.ravel())
-    limit = .3
-    boundary = np.searchsorted(fpr, limit, side="right")
-    xx = np.r_[fpr[:boundary], limit]
-    yy = np.r_[pro[:boundary], np.interp(limit, fpr, pro)]
-    return dict(pixel_auroc=roc_auc_score(y, s), pixel_ap=average_precision_score(y, s),
-                aupro_0_30=np.trapezoid(yy, xx)/limit, regions=round(weights[masks].sum()))
 
 
 def confidence_intervals(frames, thresholds, cost):
@@ -51,43 +35,6 @@ def confidence_intervals(frames, thresholds, cost):
     intervals = pd.DataFrame(rows).quantile([.025, .975]).T
     intervals.columns = ["lower", "upper"]
     return intervals.rename_axis("metric").reset_index()
-
-
-def simulated_spc(category, model, policy, cost, *, matched=False):
-    """Use validation rates for nominal limits and test rates for simulated signal."""
-    rows, summaries = [], []
-    p0 = cost["p"]
-    reference_fpr = policy["fpr"] if matched else policy["val_fpr"]
-    reference_fnr = policy["fnr"] if matched else policy["val_fnr"]
-    nominal = (1-p0)*reference_fpr + p0*(1-reference_fnr)
-    n = 200
-    ucl = min(1, nominal+3*np.sqrt(nominal*(1-nominal)/n))
-    lcl = max(0, nominal-3*np.sqrt(nominal*(1-nominal)/n))
-    for scenario in ("stable", "abrupt", "gradual"):
-        for trial in range(100):
-            rng = np.random.default_rng(trial+42)
-            stable_alarms, post_alarms = 0, []
-            for batch in range(60):
-                p = p0
-                if batch >= 20 and scenario == "abrupt":
-                    p = .10
-                elif batch >= 20 and scenario == "gradual":
-                    p = p0 + (.10-p0)*(batch-19)/40
-                defective = rng.binomial(n, p)
-                rejected = rng.binomial(n-defective, policy["fpr"]) + rng.binomial(defective, 1-policy["fnr"])
-                fraction = rejected / n
-                alarm = fraction > ucl or fraction < lcl
-                if batch < 20 or scenario == "stable":
-                    stable_alarms += alarm
-                elif alarm:
-                    post_alarms.append(batch-20)
-                if trial == 0:
-                    rows.append(dict(category=category, model=model, scenario=scenario, batch=batch,
-                                     prevalence=p, reject_fraction=fraction, center=nominal, ucl=ucl, lcl=lcl, alarm=alarm))
-            summaries.append(dict(category=category, model=model, scenario=scenario, trial=trial,
-                                  false_alarms=stable_alarms, stable_batches=60 if scenario=="stable" else 20,
-                                  delay_batches=post_alarms[0] if post_alarms else np.nan))
-    return rows, summaries
 
 
 def save_figure(fig, path):
@@ -217,6 +164,6 @@ def analyze(output, cost):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("results"))
-    parser.add_argument("--config", type=Path, default=Path("config.yml"))
+    parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     args = parser.parse_args()
     analyze(args.output, yaml.safe_load(args.config.read_text())["cost"])

@@ -6,13 +6,13 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from analyze import simulated_spc
+from inspection.spc import simulated_spc
 from inspection.economics import choose, evaluate, expected_cost, sweep
 from inspection.uncertainty import clopper_pearson
 
 RESULTS = Path("results")
 REVIEW = RESULTS/"review"
-REPORT = Path("report_materials")
+REPORT = Path("docs/report_materials")
 
 
 def refresh_references(cost):
@@ -134,7 +134,7 @@ def compare_spc(policies, cost):
 
 if __name__=="__main__":
     REVIEW.mkdir(exist_ok=True)
-    cost = yaml.safe_load(Path("config.yml").read_text())["cost"]
+    cost = yaml.safe_load(Path("inspection/ui/config.yml").read_text())["cost"]
     policies = refresh_references(cost)
     exact_intervals(policies,cost)
     compare_spc(policies,cost)

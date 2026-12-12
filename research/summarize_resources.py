@@ -13,7 +13,7 @@ import pandas as pd
 RESULT = Path("results")
 OUTPUT = RESULT/"resources"
 RAW = OUTPUT/"raw"
-REPORT = Path("report_materials")
+REPORT = Path("docs/report_materials")
 MIB = 1024**2
 CATEGORY_ORDER = ["bottle","metal_nut","leather"]
 LABELS = {"baseline/cpu":"Classical · CPU","patchcore/cpu":"PatchCore · CPU","patchcore/cuda":"PatchCore · GPU"}

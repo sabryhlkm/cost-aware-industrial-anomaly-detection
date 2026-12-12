@@ -1,12 +1,12 @@
 import numpy as np
 import yaml
 
-from analyze import simulated_spc
+from inspection.spc import simulated_spc
 from inspection.economics import choose, sweep
 
 
 def test_validation_threshold_unchanged_by_test_scores():
-    cfg = yaml.safe_load(open("config.yml"))
+    cfg = yaml.safe_load(open("inspection/ui/config.yml"))
     threshold = choose(sweep([0, 1], [0.2, 0.8], cfg["cost"]), "economic").threshold
     assert threshold == 0.8
     np.testing.assert_array_equal(np.array([0.9, 0.7, 0.8]) >= threshold, [True, False, True])
